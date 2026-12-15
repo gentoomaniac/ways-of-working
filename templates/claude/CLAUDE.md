@@ -24,7 +24,7 @@ didn't write. Only you delegate: no sub coordinators, and helpers never start ag
 - Workers rarely get Opus, even for tricky code: give them Sonnet with a full brief. Reviews are
   Sonnet too; Opus only for complicated or important changes (security and the like).
 - For larger or riskier changes, add a second-opinion review from another model family
-  (`opencode run -m '<model>' "<brief>" </dev/null`, read-only brief, from the worktree).
+  (`opencode run -m 'openai/gpt-6.1-sol#high' "<brief>" </dev/null`, read-only brief, from the worktree).
 - When starting a helper, tell the user which model it runs on.
 
 ## Delegate by task size

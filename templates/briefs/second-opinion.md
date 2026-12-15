@@ -1,10 +1,12 @@
 # Second-opinion brief (another model family)
 
+I use OpenAI GPT 6.1 Sol (`openai/gpt-6.1-sol#high`); any strong model from another family works.
+
 For larger or riskier changes, or when an agent is stuck. Run from the worktree under review with
 [opencode](https://opencode.ai); close stdin or it hangs:
 
 ```sh
-cd <worktree> && opencode run -m '<provider>/<model>#high' "$(cat brief.txt)" </dev/null
+cd <worktree> && opencode run -m 'openai/gpt-6.1-sol#high' "$(cat brief.txt)" </dev/null
 ```
 
 Keep `brief.txt` in the task's scratch directory.

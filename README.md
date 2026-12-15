@@ -24,8 +24,8 @@ decide whether the rule is worth it for you.
            ▼            ▼
    ┌──────────────┐  ┌──────────────┐     ┌────────────────────────────┐
    │ my-developer │  │ my-reviewer  │ ──▶ │ second opinion (optional)  │
-   │ Sonnet,      │  │ Sonnet,      │     │ other model family, for    │
-   │ own worktree │  │ read-only    │     │ risky or large changes     │
+   │ Sonnet,      │  │ Sonnet,      │     │ GPT 6.1 Sol#high (opencode)│
+   │ own worktree │  │ read-only    │     │ for risky or large changes │
    └──────────────┘  └──────────────┘     └────────────────────────────┘
            │  CHANGES REQUIRED → fix → re-review (fix only)
            ▼

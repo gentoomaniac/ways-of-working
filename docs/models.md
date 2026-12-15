@@ -14,7 +14,7 @@ helper's model for the best balance of tokens and quality, and tell the user whi
 | Worker: deep analysis (reverse engineering, large unfamiliar code) | Sonnet, or ask the other-family model first | Opus, as a per-project exception, after Sonnet workers ran out of context or skipped the hard parts | n/a |
 | Reviewer: normal change | **Sonnet** | Opus for complicated or important changes (security, data loss, crypto) | n/a |
 | Re-review of a fix round | Haiku or the second-opinion model, on the fix diff only | n/a | n/a |
-| Second opinion | another family, e.g. a GPT model via opencode | n/a | n/a |
+| Second opinion | OpenAI GPT 6.1 Sol (`openai/gpt-6.1-sol#high`) via opencode | n/a | n/a |
 | Lookups, file searches | the built-in Explore agent, or the coordinator itself | n/a | n/a |
 
 Hard limits I use:
@@ -31,13 +31,15 @@ down with their end date, and drop them after it.
 ## Second opinions from another model family
 
 Reviewers of the same model tend to agree with each other by habit. A model from another family
-catches different things. I use [opencode](https://opencode.ai) for that, run from the worktree
+catches different things. I use OpenAI's GPT 6.1 Sol at high reasoning effort through
+[opencode](https://opencode.ai) for that, run from the worktree
 under review, with a read-only brief:
 
 ```sh
-opencode run -m '<provider>/<model>#high' "<review brief>" </dev/null
+opencode run -m 'openai/gpt-6.1-sol#high' "<review brief>" </dev/null
 ```
 
+- Find model ids with `opencode models | grep sol`; any strong model from another family works.
 - **Always close stdin** with `</dev/null`, or a background run hangs forever with no output.
 - Use it for larger or riskier changes, and also when an agent is stuck on a hard problem (send
   code, logs and a description; never keys or personal details).
