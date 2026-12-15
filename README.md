@@ -32,6 +32,11 @@ decide whether the rule is worth it for you.
      APPROVED → coordinator checks the merged result → fast-forward main
 ```
 
+Every project runs this stack on its own. Projects that depend on each other have their
+coordinators talk over [Agent Bus](https://github.com/gentoomaniac/agent-bus), so each
+coordinator stays the specialist for its own field. Workers that need more context than a brief
+can carry become their own agent types (specialists). See [docs/agent-stack.md](docs/agent-stack.md).
+
 Separately, `/my-planner` turns a fresh chat into a design partner (Opus) for working out new
 systems before any code is written.
 
@@ -39,7 +44,7 @@ systems before any code is written.
 
 | Doc | What it covers |
 |-----|----------------|
-| [docs/agent-stack.md](docs/agent-stack.md) | Roles, the pipeline from request to merge, when to delegate and when not |
+| [docs/agent-stack.md](docs/agent-stack.md) | Roles, specialists, the pipeline, when to delegate, coordinators of many projects talking over the bus |
 | [docs/models.md](docs/models.md) | Which model for which role and complexity, second opinions, token budget |
 | [docs/briefs.md](docs/briefs.md) | What every worker and reviewer brief must say, and why |
 | [docs/prompting.md](docs/prompting.md) | How I talk to the agents: prompt style, queueing, away mode, giving rules |
