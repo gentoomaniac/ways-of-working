@@ -12,6 +12,7 @@ a project uses it when its `AGENTS.md` says so.
 | `design/` | Living design document, one file or folder per topic, updated and committed with each decision | A project with many design decisions |
 | `REVIEW.md` | Numbered review findings with a status (open, done, dropped with reason), updated in the commit that finds or fixes one | Audits, or findings that outlive one branch |
 | `TO-TEST.md` (git-ignored) | After each merge: what the user should try by hand | UI, games, anything tests can't fully cover |
+| Status page (`STATUS.md` or a small web page) | A page the agents keep current: needed from the user, in work, problems, next, done lately, key numbers | Work that runs for days or with several workers |
 | `docs/invented.md` | Everything the code had to guess or invent, per component | Reimplementing something without a spec |
 | Deliberate choices (memory) | Choices the user made on purpose, so reviews stop flagging them | Long-lived repos with opinionated setups |
 | `second-opinions.md` (git-ignored) | One row per other-family review: date, what, why, outcome | You use second opinions regularly |

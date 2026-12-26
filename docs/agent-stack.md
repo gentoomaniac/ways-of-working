@@ -118,8 +118,11 @@ request ─▶ plan ─▶ brief ─▶ worker ─▶ reviewer ─┬─ APPROVE
 
 - Tell the user which model each helper runs on when starting it.
 - Reports are short: outcome first, a few lines, no detail dumps.
-- When the user is away, keep going toward the known goal, send status reports, and only stop for
-  real decisions. Questions that can wait go to `QUESTIONS.md` with the default taken.
+- Only when something matters: a result, a problem, a decision. Progress goes to a status page;
+  a decision goes out as a push notification or a question form. See
+  [prompting.md](prompting.md#status-messages).
+- When the user is away, keep going toward the known goal and only stop for real decisions.
+  Questions that can wait go to `QUESTIONS.md` with the default taken.
 
 ## Many projects, many coordinators
 

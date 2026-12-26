@@ -20,7 +20,8 @@ time without asking anyone. Keep them current in the same change that makes them
 ## Rules
 
 - Language and style: <stack>. General style: `<docs>/code-style.md`.
-- `make check` (<formatters, linters, tests>) must pass on every commit.
+- `make check` (<formatters, linters, tests>) must pass on every commit; the full suite runs
+  once per batch or periodically.
 - Layout: <the main directories and what each holds>.
 - Atomic commits: one change with its code, tests and doc lines, never squashed into others.
 - Helpers work in their own git worktree on their own branch and start with

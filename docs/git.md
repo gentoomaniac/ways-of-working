@@ -30,12 +30,27 @@ Long-lived parallel branches cost a lot of merge work. Trunk-style instead:
 - Check the feature's **last commit**, not every commit. If it passes, that's enough. If it
   fails, `git bisect run <checks>` finds the breaking commit; fix that one.
 - Expensive suites: check the branch tip, run the full suite every few merges, bisect when red.
+  See "Tests: narrow and fast" below.
 - Fold review fixups in before the expensive check, not after.
 - Gate everything on the check's exit status:
 
   ```sh
   make check && git switch main && git merge --ff-only <branch> && git branch -d <branch>
   ```
+
+## Tests: narrow and fast
+
+**In short:** going back and bisecting beats waiting for tests.
+
+- **While working**, run focused unit tests of the code being changed. Build and run only what the
+  change touches, and use caches. No full suite "to be safe".
+- **Everything** (full suite, end-to-end, performance) runs once per batch before the merge, or
+  periodically. Nobody repeats what the same commit has already passed, reviewers included.
+- **When a periodic run is red**, `git bisect` finds the commit. That is why commits are atomic.
+- **A slow test is a fault to fix.** Measure where the time goes before adding machines or
+  waiting. One tool spent 70 % of its time in system calls that weren't testing anything; a fix of
+  a few lines made it four times faster with identical output.
+- Narrower must not mean weaker: a quick run says what it leaves out.
 
 ## `main`
 

@@ -34,12 +34,26 @@ Requests arrive faster than tasks finish. So:
 
 ## When I'm away
 
-- **"Continue, you know the big goal, give me status reports unless you need a decision."** The
-  coordinator keeps working, sends short status reports, and only stops for decisions.
+- **"Continue, you know the big goal."** The coordinator keeps working and only stops for
+  decisions. Progress goes to a status page, not into the chat (see
+  [Status messages](#status-messages)).
 - Questions that can wait get a sensible default; the question and the default taken go into
   `QUESTIONS.md` for me to confirm later.
 - I often follow sessions from my phone (`/remote-control`), so reports have to be short and
   readable on a small screen: outcome first, a few lines.
+
+## Status messages
+
+I tried frequent updates while many workers ran in parallel. A new number every few minutes cost
+tokens and buried the real problems. Now:
+
+- **The chat is for what matters**: a result, a problem, a change of plan, a decision. No "nothing
+  new", no acknowledging every worker's report, no fixed interval. Small things wait for the next
+  real message.
+- **Progress lives on a status page.** For bigger projects the agent suggests a small one early and
+  keeps it current: needed from me, in work, problems, next, done lately, key numbers.
+- **When I'm needed**, the agent sends a push notification or asks in a question form. A question
+  inside a status message gets missed.
 
 ## Giving rules
 
@@ -67,7 +81,7 @@ Some actions stay with the human, even when asked:
 
 Worth putting into your rules from the start:
 
-- **Too verbose.** Reports short, outcome first.
+- **Too verbose, too often.** Reports short, outcome first, only when there is something to say.
 - **Over-engineering.** MVP first, tighten later. Review rounds kept adding hardening to an
   internal tool on a trusted network; that was stopped.
 - **Tests too heavy for the change.** "That's a long test for an html render": one quick check,

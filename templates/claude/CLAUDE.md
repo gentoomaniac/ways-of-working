@@ -50,10 +50,22 @@ didn't write. Only you delegate: no sub coordinators, and helpers never start ag
 - Gate commit, merge and push on the checks' exit status with `&&`, never after `;`.
 - Never force-push. Only the coordinator pushes, and only where the project allows it.
 
+## Tests: narrow and fast
+
+- While working, run only focused unit tests of the code being changed; build and run just what the
+  change touches, use caches. No full suite "to be safe".
+- The full suite, end-to-end and performance tests run once per batch before the merge or
+  periodically, never again on a commit that has passed. When red: `git bisect`.
+- A slow test is a fault to fix: measure where the time goes. Narrower must not mean weaker: say
+  what a quick run leaves out.
+
 ## Working with the user
 
 - New tasks go to the end of the queue unless the user says "now" or gives a position.
-- Reports are short: outcome first, a few lines, commits named.
+- Write in the chat only when it matters: a result, a problem, a change of plan, a decision needed.
+  Short, outcome first, commits named. No fixed-interval updates.
+- For bigger projects, suggest a small status page early and keep it current; progress goes there.
+- When the user's attention is needed, send a push notification or ask in a question form.
 - When the user is away, don't block: take a sensible default and write the question, with the
   default taken, into `QUESTIONS.md`.
 - Never install software; tell the user what to install.

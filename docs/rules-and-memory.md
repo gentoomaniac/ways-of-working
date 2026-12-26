@@ -79,6 +79,8 @@ The rules that came from incidents, in one place. Each one cost real time once.
 | 19 dead wait loops and stray headless browsers were found hours later | No background wait loops in helpers; the coordinator checks `ps` after each helper |
 | A helper killed the "leftover" pid in a worktree lock: it was Claude Code itself | Stop the agent, then unlock and remove the worktree |
 | A relative `XDG_DATA_HOME` fell back to the real save file and overwrote it | Tests never touch the user's real data; absolute paths |
+| Workers waited most of their time for full test runs after small changes | Focused tests while working, everything once per batch or periodically, bisect when red |
+| Status updates every few minutes hid the real problems | Chat only for what matters; progress on a status page; push notification or form when the user is needed |
 | Calling a sync script directly (not via `make`) copied 29 GB | Use the `make` targets that carry the excludes |
 | About 9 parallel agents: checks timed out, RAM ran out | At most four agents at once; heavy renders not in parallel |
 | A visual fix was called good from one frame | Look at the output yourself before claiming it works |
